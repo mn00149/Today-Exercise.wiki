@@ -1,36 +1,83 @@
 # API 설계
 
 ***
-# 회원관리
-
-[](https://www.notion.so/ca11f846e5444ad6b482adcacd0793c7?pvs=21)
-
-[](https://www.notion.so/764ed3a8574f47c39594f4a49cb16ee1?pvs=21)
-
-[](https://www.notion.so/fe94e2c4f7534ea99adadbeb7aff846c?pvs=21)
-
-[](https://www.notion.so/25debfcc1c714b1a84b9a3cad081a9b4?pvs=21)
-
-[](https://www.notion.so/c64488fcc6a64eac8ffd77b073f75133?pvs=21)
-
-[[챌린지](https://www.notion.so/09b0edc2f1da4a86acc1dbd72fc0b1fc?pvs=21)](https://www.notion.so/09b0edc2f1da4a86acc1dbd72fc0b1fc?pvs=21)
-
-[](https://www.notion.so/038a40fd2fd342e9be5e36b06db260db?pvs=21)
-
-[](https://www.notion.so/b0ac274c95294f799a445a7cde5ccee4?pvs=21)
-
-[](https://www.notion.so/1f4924ed8c5f4bf3a8f441667ca7216e?pvs=21)
-
-[](https://www.notion.so/a1e53a1c62bc4575bd5c71ebe82b42a5?pvs=21)
-
-[](https://www.notion.so/df3cbcb29d3e4e4eae25faf00bbde928?pvs=21)
-
-[](https://www.notion.so/bacd0b55fa564b42bcc18da7104260a0?pvs=21)
-
-[](https://www.notion.so/35c4de52d3cc468c903ebebd0db34547?pvs=21)
-
-[](https://www.notion.so/70cb2f497db5416e8d82ddcba2f0a168?pvs=21)
-
-[](https://www.notion.so/ad1e35d38ffc48dcbfe761305ec73cef?pvs=21)
-
-[](https://www.notion.so/dac85df84e6f4ac399e749fdeb237cac?pvs=21)
+대분류,기능,method,url,req,res,참고 사항
+회원관리,회원가입,post,/users,"{
+""name"": ""String"",
+""nickname"": ""String"",
+""password"": ""String"",
+""email"": ""String"",
+""address1"": ""String"",
+""address2"": ""String""
+}","{
+""result"": ""joi(유효성검사)에 맞는 error값"",
+""result"": ""success""
+}",
+,회원 닉네임 중복체크,get,/users/dupulicate-check/{nickname},/users/dupulicate-check/{nickname},status: 200,
+,회원 아이디 찾기,post,/users/find-nick,"{
+""email"": ""String"",
+""password"": ""String""
+}","{
+""nickname"": ""String""
+}",
+,회원 password 임시 발급,post,/users/temp-password,"{
+    ""nickname"": ""String"",
+    ""email"": ""String""
+}",status:200,
+,회원정보 수정,put,/users/{user_id},"{
+""email"": ""String"",
+""password"": ""String"",
+""address1"": ""String"",
+""address2"": ""String"",
+""category"":[""category_id"",""category_id"",""category_id""]
+}",status:200,
+,회원 로그아웃,delete,/users/logout,status:200,jwt 삭제,
+챌린지,챌린지 찾기,get,/challenge?type=category&category=category,,"{    ""team-list"":[        {            ""team_name"": ""String"",            ""limit"": int,            ""address1"": ""String"",            ""addreess2"": ""String"",            ""created_at"": date        },        {            ""team_name"": ""String"",            ""limit"": int,            ""address1"": ""String"",            ""addreess2"": ""String"",            ""created_at"": date        }....    ]}",
+,,get,/challenge?type=address&address1=address1&address2=address2,,"{    ""team-list"":[        {            ""team_name"": ""String"",            ""limit"": int,            ""address1"": ""String"",            ""addreess2"": ""String"",            ""created_at"": date        },        {            ""team_name"": ""String"",            ""limit"": int,            ""address1"": ""String"",            ""addreess2"": ""String"",            ""created_at"": date        }....    ]}",
+,,get,/challenge?type=keyword&keyword=keyword,,"{    ""team-list"":[        {            ""team_name"": ""String"",            ""limit"": int,            ""address1"": ""String"",            ""addreess2"": ""String"",            ""created_at"": date        },        {            ""team_name"": ""String"",            ""limit"": int,            ""address1"": ""String"",            ""addreess2"": ""String"",            ""created_at"": date        }....    ]}",
+,내가 참여중인 챌린지 조회,get,/challenge?type=user_id&user_id={user_id},,"{    ""team-list"":[        {            ""team_name"": ""String"",            ""limit"": int,            ""address1"": ""String"",            ""addreess2"": ""String"",            ""created_at"": date        },        {            ""team_name"": ""String"",            ""limit"": int,            ""address1"": ""String"",            ""addreess2"": ""String"",            ""created_at"": date        }....    ]}",
+,챌린지 생성,"post ",/challenge,"{
+”user_id”:int,
+”is_owner”: “Y”,
+""team_name"":""String"",
+""limit"": int,
+""address1"": ""String"",
+""address2"": ""String"",
+""category"": ""String""
+}",status:200,
+,챌린지 참여,get,/challenge/{team_id},/challenge/{team_id},status:200,
+,챌린지 인증,post,/challenge/record,"{
+""team_id"":int,
+""photos"":[""Sting"",...],
+""title"": ""String"",
+""cotent"": ""String""
+}",status:200,
+,챌린지 댓글 기능,post,/challenge/record/{record_id},"{
+”content”:”String”
+}",status:200,
+,챌린지 랭킹조회,get,/challenge/rank/{team_id},"{
+”duration”:”week/month/all”
+}","{
+    ""rank_list"":[
+        {
+            ""nick_name"":""String"",
+            ""record_number"":int
+        }
+        ...
+    ]
+}",
+,챌린지 쪽지 기능-쓰기,post,/challenge/letter/{sender_id},"{
+”receiver”:receiver_id,
+”content”:”String”
+}","status:200
+",
+,챌린지 쪽지 기능-조회,get,/challenge/letter/{sender_id},,"{
+    ""letters"":[
+        {
+            ""sender"": ""nick_name"",
+            ""reciver"": ""nick_name""
+            ""content"": ""String""
+        }
+        ...
+    ]
+}",
